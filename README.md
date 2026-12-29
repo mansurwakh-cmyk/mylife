@@ -28,10 +28,10 @@ A working Expo / React Native starter app for tracking recurring goals and habit
 ## Build Android APK and iOS IPA from GitHub Actions
 1. Link this app to an Expo EAS project with `eas init`.
 2. Add a GitHub repository secret named `EXPO_TOKEN` containing an Expo access token.
-3. Configure iOS signing credentials and provisioning for the EAS project (an Apple Developer account is required).
+3. Configure Apple Developer signing credentials and an Ad Hoc provisioning profile for the EAS project. Register the target iPhone's UDID in that profile.
 4. Run **Build Android APK and iOS IPA** from the Actions tab. The workflow uploads the APK and IPA as separate downloadable artifacts.
 
-The Android APK uses the `preview` profile. The iOS IPA uses the `production` profile and cannot be signed without valid Apple credentials.
+The Android APK uses the `preview` profile. The iOS device IPA uses `preview-ios-device` and cannot be signed without valid Apple credentials and a matching provisioning profile. Simulator builds are not installable on iPhones.
 
 ## Important
 - Replace `com.mylife.goals` with your own unique bundle/package ID before publishing.

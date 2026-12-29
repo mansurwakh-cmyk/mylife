@@ -56,7 +56,7 @@ jobs:
       - name: Build IPA with EAS
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: npx eas-cli@latest build --platform ios --profile preview-ios --non-interactive --wait
+        run: npx eas-cli@latest build --platform ios --profile preview-ios-device --non-interactive --wait
       - name: Download IPA
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
@@ -64,10 +64,10 @@ jobs:
           mkdir -p dist
           BUILD_URL=$(npx eas-cli@latest build:list --platform ios --status finished --limit 1 --json --non-interactive | jq -r '.[0].artifacts.buildUrl')
           test "$BUILD_URL" != "null" && test -n "$BUILD_URL"
-          curl --fail --location --retry 3 -o dist/mylife-simulator.zip "$BUILD_URL"
+          curl --fail --location --retry 3 -o dist/mylife.ipa "$BUILD_URL"
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: mylife-ios-ipa
-          path: dist/mylife-simulator.zip
+          path: dist/mylife.ipa
           if-no-files-found: error
